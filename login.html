@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - Elite Fashion</title>
+    <meta name="description" content="تسجيل الدخول - متجر Elite Fashion">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            padding-top: 100px;
+            background: var(--gradient-hero);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            position: relative;
+        }
+        
+        .auth-bg-shapes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .auth-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+        
+        .auth-shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 107, 53, 0.15);
+            top: -100px;
+            right: -100px;
+        }
+        
+        .auth-shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 217, 255, 0.1);
+            bottom: -50px;
+            left: -50px;
+        }
+        
+        .auth-container {
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .auth-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        
+        .auth-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .auth-header .logo {
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .auth-header h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .auth-header p {
+            opacity: 0.85;
+            font-size: 14px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background: var(--light);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 18px;
+            background: none;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .auth-tab.active {
+            background: var(--white);
+            color: var(--accent);
+        }
+        
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+        
+        .auth-form {
+            padding: 35px;
+        }
+        
+        .form-content {
+            display: none;
+        }
+        
+        .form-content.active {
+            display: block;
+        }
+        
+        .social-login-title {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .social-login-title::before,
+        .social-login-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: var(--light2);
+        }
+        
+        .social-login-title::before {
+            left: 0;
+        }
+        
+        .social-login-title::after {
+            right: 0;
+        }
+        
+        .social-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid var(--light2);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            transition: var(--transition);
+        }
+        
+        .social-btn:hover {
+            border-color: var(--accent);
+            background: rgba(255, 107, 53, 0.05);
+        }
+        
+        .social-btn.facebook {
+            background: #1877F2;
+            border-color: #1877F2;
+            color: white;
+        }
+        
+        .social-btn.facebook:hover {
+            background: #1666c7;
+        }
+        
+        .social-btn.google {
+            background: var(--white);
+            border: 2px solid #EA4335;
+            color: #EA4335;
+        }
+        
+        .social-btn.google:hover {
+            background: #EA4335;
+            color: white;
+        }
+        
+        .divider-text {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .divider-text::before,
+        .divider-text::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: var(--light2);
+        }
+        
+        .divider-text::before {
+            left: 0;
+        }
+        
+        .divider-text::after {
+            right: 0;
+        }
+        
+        .auth-form .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .auth-form .form-label {
+            display: block;
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .auth-form .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--light2);
+            border-radius: var(--radius-sm);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--text);
+        }
+        
+        .auth-form .form-input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+        
+        .auth-form .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-accent);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        
+        .auth-form .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-accent);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: 20px 35px 35px;
+            color: var(--text-light);
+        }
+        
+        .auth-footer a {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .designer-info {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px;
+            text-align: center;
+            color: var(--white);
+            margin-top: 20px;
+            border-radius: var(--radius-sm);
+        }
+        
+        .designer-info p {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 8px;
+        }
+        
+        .designer-info strong {
+            color: var(--accent);
+        }
+        
+        .designer-info a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    Elite <span>Fashion</span>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="index.html#products" class="nav-link">المنتجات</a></li>
+                    <li><a href="index.html#categories" class="nav-link">الأقسام</a></li>
+                    <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <a href="cart.html" class="nav-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="settings.html" class="nav-icon">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                    
+                    <div class="menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- صفحة تسجيل الدخول -->
+    <section class="auth-page">
+        <div class="auth-bg-shapes">
+            <div class="auth-shape"></div>
+            <div class="auth-shape"></div>
+        
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        Elite <span>Fashion</span>
+                    </a>
+                    <h2>مرحباً بك!</h2>
+                    <p>سجل دخولك واستمتع بالتسوق</p>
+                </div>
+                
+                <!-- التبويبات -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login" onclick="switchTab('login')">تسجيل الدخول</button>
+                    <button class="auth-tab" data-tab="register" onclick="switchTab('register')">إنشاء حساب</button>
+                </div>
+                
+                <!-- نموذج تسجيل الدخول -->
+                <div class="auth-form form-content active" id="loginFormContent">
+                    <p class="social-login-title">سجل دخولك عبر</p>
+                    
+                    <div class="social-buttons">
+                        <button class="social-btn facebook" onclick="loginWithFacebook()">
+                            <i class="fab fa-facebook-f"></i>
+                            Facebook
+                        </button>
+                        <button class="social-btn google" onclick="loginWithGoogle()">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                    </div>
+                    
+                    <p class="divider-text">أو</p>
+                    
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" id="loginEmail" class="form-input" placeholder="أدخل بريدك الإلكتروني" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">كلمة المرور</label>
+                            <input type="password" id="loginPassword" class="form-input" placeholder="أدخل كلمة المرور" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-sign-in-alt" style="margin-left: 10px;"></i>
+                            تسجيل الدخول
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- نموذج التسجيل -->
+                <div class="auth-form form-content" id="registerFormContent">
+                    <p class="social-login-title">سجل حساب جديد</p>
+                    
+                    <div class="social-buttons">
+                        <button class="social-btn facebook" onclick="loginWithFacebook()">
+                            <i class="fab fa-facebook-f"></i>
+                            Facebook
+                        </button>
+                        <button class="social-btn google" onclick="loginWithGoogle()">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                    </div>
+                    
+                    <p class="divider-text">أو</p>
+                    
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" id="registerName" class="form-input" placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" id="registerEmail" class="form-input" placeholder="أدخل بريدك الإلكتروني" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">رقم الهاتف</label>
+                            <input type="tel" id="registerPhone" class="form-input" placeholder="أدخل رقم هاتفك" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">كلمة المرور</label>
+                            <input type="password" id="registerPassword" class="form-input" placeholder="أدخل كلمة المرور" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-user-plus" style="margin-left: 10px;"></i>
+                            إنشاء حساب
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="auth-footer">
+                    <p>ليس لديك حساب؟ <a href="#" onclick="switchTab('register')">سجل الآن</a></p>
+                    
+                    <!-- معلومات المصمم -->
+                    <div class="designer-info">
+                        <p>تصميم وتطوير</p>
+                        <strong>Mohamed Sherif</strong>
+                        <br>
+                        <a href="https://wa.me/201018626468" target="_blank">
+                            <i class="fab fa-whatsapp"></i> 01018626468
+                        </a>
+                    </div>
+            </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2024 Elite Fashion. جميع الحقوق محفوظة.</p>
+            </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbot.js"></script>
+    
+    <script>
+        // تبديل التبويبات
+        function switchTab(tab) {
+            var tabs = document.querySelectorAll('.auth-tab');
+            var forms = document.querySelectorAll('.form-content');
+            
+            tabs.forEach(function(t) { 
+                t.classList.remove('active'); 
+            });
+            forms.forEach(function(f) { 
+                f.classList.remove('active'); 
+            });
+            
+            document.querySelector('[data-tab="' + tab + '"]').classList.add('active');
+            document.getElementById(tab + 'FormContent').classList.add('active');
+        }
+        
+        // تسجيل عبر فيس بوك
+        function loginWithFacebook() {
+            alert('ميزة تسجيل فيس بوك ستتوفر قريباً!\n\nيمكنك التسجيل بالبريد الإلكتروني وكلمة المرور.');
+        }
+        
+        // تسجيل عبر جيميل
+        function loginWithGoogle() {
+            alert('ميزة تسجيل جيميل ستتوفر قريباً!\n\nيمكنك التسجيل بالبريد الإلكتروني وكلمة المرور.');
+        }
+    </script>

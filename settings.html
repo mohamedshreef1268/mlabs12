@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - Elite Fashion</title>
+    <meta name="description" content="إعدادات متجر Elite Fashion">
+    
+    <!-- الخطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    Elite <span>Fashion</span>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="index.html#products" class="nav-link">المنتجات</a></li>
+                    <li><a href="index.html#categories" class="nav-link">الأقسام</a></li>
+                    <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <a href="cart.html" class="nav-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="settings.html" class="nav-icon">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                    
+                    <div class="menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- صفحة الإعدادات -->
+    <section class="settings-page">
+        <div class="settings-container">
+            <div class="settings-header">
+                <h1><i class="fas fa-cog" style="color: var(--accent); margin-left: 12px;"></i>الإعدادات</h1>
+                <p>تحكم في إعدادات الموقع حسب ما يناسبك</p>
+            </div>
+            
+            <!-- إعدادات اللغة -->
+            <div class="settings-card">
+                <h3><i class="fas fa-language" style="color: var(--accent); margin-left: 10px;"></i>إعدادات اللغة</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>اللغة العربية</h4>
+                        <p>تفعيل واجهة اللغة العربية</p>
+                    </div>
+                    <button class="setting-toggle active" data-setting="arabic" onclick="toggleSetting(this)"></button>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>English Language</h4>
+                        <p>Enable English interface</p>
+                    </div>
+                    <button class="setting-toggle" data-setting="english" onclick="toggleSetting(this)"></button>
+                </div>
+            
+            <!-- إعدادات الإشعارات -->
+            <div class="settings-card">
+                <h3><i class="fas fa-bell" style="color: var(--accent); margin-left: 10px;"></i>الإشعارات</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>إشعارات المنتجات الجديدة</h4>
+                        <p>تلقي إشعارات عند إضافة منتجات جديدة</p>
+                    </div>
+                    <button class="setting-toggle active" data-setting="newProducts" onclick="toggleSetting(this)"></button>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>إشعارات العروض الخاصة</h4>
+                        <p>تلقي إشعارات عند وجود تخفيضات وعروض</p>
+                    </div>
+                    <button class="setting-toggle active" data-setting="offers" onclick="toggleSetting(this)"></button>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>صوت الإشعارات</h4>
+                        <p>تفعيل الصوت عند وصول إشعارات جديدة</p>
+                    </div>
+                    <button class="setting-toggle" data-setting="sound" onclick="toggleSetting(this)"></button>
+                </div>
+            
+            <!-- إعدادات الخصوصية -->
+            <div class="settings-card">
+                <h3><i class="fas fa-shield-alt" style="color: var(--accent); margin-left: 10px;"></i>الخصوصية</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>حفظ بيانات التصفح</h4>
+                        <p>السماح بحفظ بيانات التصفح لتحسين التجربة</p>
+                    </div>
+                    <button class="setting-toggle active" data-setting="cookies" onclick="toggleSetting(this)"></button>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>وضع التصفح الخفي</h4>
+                        <p>تصفح بدون حفظ أي بيانات</p>
+                    </div>
+                    <button class="setting-toggle" data-setting="incognito" onclick="toggleSetting(this)"></button>
+                </div>
+            
+            <!-- إعدادات المظهر -->
+            <div class="settings-card">
+                <h3><i class="fas fa-palette" style="color: var(--accent); margin-left: 10px;"></i>المظهر</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>الوضع الداكن</h4>
+                        <p>تفعيل الوضع الداكن للموقع</p>
+                    </div>
+                    <button class="setting-toggle" data-setting="darkMode" onclick="toggleSetting(this)"></button>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>تأثيرات الحركة</h4>
+                        <p>تفعيل الأنيميشن والتأثيرات الحركية</p>
+                    </div>
+                    <button class="setting-toggle active" data-setting="animations" onclick="toggleSetting(this)"></button>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>الوضع الليلي التلقائي</h4>
+                        <p>التحويل التلقائي للوضع الداكن ليلاً</p>
+                    </div>
+                    <button class="setting-toggle" data-setting="autoNight" onclick="toggleSetting(this)"></button>
+                </div>
+            
+            <!-- معلومات المتجر -->
+            <div class="settings-card">
+                <h3><i class="fas fa-store" style="color: var(--accent); margin-left: 10px;"></i>معلومات المتجر</h3>
+                
+                <div style="padding: 20px; background: var(--light); border-radius: 12px; margin-bottom: 16px;">
+                    <p style="color: var(--text-light); font-size: 14px; margin-bottom: 8px;">اسم المتجر:</p>
+                    <p style="color: var(--text); font-weight: 700; font-size: 18px;">Elite Fashion - إيليت فاشن</p>
+                </div>
+                
+                <div style="padding: 20px; background: var(--light); border-radius: 12px; margin-bottom: 16px;">
+                    <p style="color: var(--text-light); font-size: 14px; margin-bottom: 8px;">رقم الواتساب:</p>
+                    <p style="color: var(--text); font-weight: 700; font-size: 18px;">01018626468</p>
+                </div>
+                
+                <div style="padding: 20px; background: var(--light); border-radius: 12px;">
+                    <p style="color: var(--text-light); font-size: 14px; margin-bottom: 8px;">الإيميل:</p>
+                    <p style="color: var(--text); font-weight: 700; font-size: 18px;">info@elitefashion.com</p>
+                </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        Elite <span>Fashion</span>
+                    </a>
+                    <p>متجرك الأول للأزياء العصرية.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="index.html#products">المنتجات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">الحساب</h4>
+                    <ul class="footer-links">
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                        <li><a href="cart.html">السلة</a></li>
+                        <li><a href="settings.html">الإعدادات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">تواصل معنا</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> 01018626468</li>
+                        <li><i class="fab fa-whatsapp"></i> 01018626468</li>
+                    </ul>
+                </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Elite Fashion. جميع الحقوق محفوظة.</p>
+            </div>
+    </footer>
+
+    <!--浮动 واتساب -->
+    <a href="https://wa.me/201018626468" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbot.js"></script>
+    
+    <script>
+        // تبديل الإعدادات
+        function toggleSetting(btn) {
+            btn.classList.toggle('active');
+            
+            // حفظ الإعدادات
+            const setting = btn.dataset.setting;
+            const isActive = btn.classList.contains('active');
+            localStorage.setItem('setting_' + setting, isActive);
+            
+            // تطبيق الإعدادات
+            applySettings();
+        }
+        
+        // تحميل الإعدادات المحفوظة
+        function loadSettings() {
+            const toggles = document.querySelectorAll('.setting-toggle');
+            toggles.forEach(toggle => {
+                const setting = toggle.dataset.setting;
+                const saved = localStorage.getItem('setting_' + setting);
+                if (saved === 'true') {
+                    toggle.classList.add('active');
+                } else if (saved === 'false') {
+                    toggle.classList.remove('active');
+                }
+            });
+            
+            applySettings();
+        }
+        
+        // تطبيق الإعدادات
+        function applySettings() {
+            // الوضع الداكن
+            const darkMode = localStorage.getItem('setting_darkMode') === 'true';
+            if (darkMode) {
+                document.body.classList.add('dark-mode');
+            }
+            
+            // الأنيميشن
+            const animations = localStorage.getItem('setting_animations') !== 'false';
+            if (!animations) {
+                document.documentElement.style.setProperty('--transition', 'none');
+            }
+        }
+        
+        // تشغيل عند التحميل
+        document.addEventListener('DOMContentLoaded', loadSettings);
+    </script>
+</body>
+</html>

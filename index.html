@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8"
+    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Fashion - متجر ملابس عصري</title>
+    <meta name="description" content="متجر Elite Fashion - أفضل تشكيلة من الملابس">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-switch:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"><i class="fas fa-gem"></i></div>
+                    Elite <span>Fashion</span>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                    <li><a href="#products" class="nav-link" data-ar="المنتجات" data-en="Products">المنتجات</a></li>
+                    <li><a href="#categories" class="nav-link" data-ar="الأقسام" data-en="Categories">الأقسام</a></li>
+                    <li><a href="contact.html" class="nav-link" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="lang-switch" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i>
+                        <span id="langText">EN</span>
+                    </button>
+                    <a href="cart.html" class="nav-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="settings.html" class="nav-icon"><i class="fas fa-cog"></i></a>
+                    <div class="menu-toggle"><span></span><span></span><span></span></div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-shapes">
+                <div class="hero-shape"></div>
+                <div class="hero-shape"></div>
+                <div class="hero-shape"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span lang-key="hero_badge">التشكيلة الجديدة 2024</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span lang-key="hero_title_1">أناقتك تبدأ من</span> <span lang-key="hero_title_2">هنا</span>
+                </h1>
+                
+                <p class="hero-desc" lang-key="hero_desc">
+                    اكتشف أحدث تشكيلات الملابس الرجالية والنسائية والأطفال. تصاميم حصرية وجودة لا مثيل لها.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span lang-key="shop_now">تسوق الآن</span>
+                    </a>
+                    <a href="#categories" class="btn btn-secondary">
+                        <i class="fas fa-compass"></i>
+                        <span lang-key="browse">تصفح الأقسام</span>
+                    </a>
+                </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle" lang-key="cat_subtitle">تسوق حسب القسم</p>
+                <h2 class="section-title" lang-key="cat_title">أقسام متجرنا</h2>
+                <p class="section-desc" lang-key="cat_desc">اختر القسم الذي يناسبك واستمتع بأفضل التشكيلات</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Men" class="category-image">
+                    <div class="category-content">
+                        <div class="category-icon"><i class="fas fa-user-tie"></i></div>
+                        <h3 class="category-title" lang-key="men">الرجال</h3>
+                        <p class="category-count" lang-key="latest">أحدث التشكيلات</p>
+                        <a href="#products" class="category-link" onclick="filterProducts('men')">
+                            <span lang-key="shop_now_2">تسوق الآن</span> <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600" alt="Women" class="category-image">
+                    <div class="category-content">
+                        <div class="category-icon"><i class="fas fa-female"></i></div>
+                        <h3 class="category-title" lang-key="women">النساء</h3>
+                        <p class="category-count" lang-key="latest_2">أحدث التشكيلات</p>
+                        <a href="#products" class="category-link" onclick="filterProducts('women')">
+                            <span lang-key="shop_now_3">تسوق الآن</span> <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1519238360175-92440156d10f?w=600" alt="Kids" class="category-image">
+                    <div class="category-content">
+                        <div class="category-icon"><i class="fas fa-baby"></i></div>
+                        <h3 class="category-title" lang-key="kids">الأطفال</h3>
+                        <p class="category-count" lang-key="latest_3">أحدث التشكيلات</p>
+                        <a href="#products" class="category-link" onclick="filterProducts('kids')">
+                            <span lang-key="shop_now_4">تسوق الآن</span> <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+            </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle" lang-key="prod_subtitle">منتجات مميزة</p>
+                <h2 class="section-title" lang-key="prod_title">أحدث التشكيلات</h2>
+                <p class="section-desc" lang-key="prod_desc">شاهد أحدث مجموعة من المنتجات الحصرية</p>
+            </div>
+            
+            <div class="products-tabs">
+                <button class="tab-btn active" data-category="all" onclick="filterProducts('all')" lang-key="tab_all">الكل</button>
+                <button class="tab-btn" data-category="men" onclick="filterProducts('men')" lang-key="tab_men">رجال</button>
+                <button class="tab-btn" data-category="women" onclick="filterProducts('women')" lang-key="tab_women">نساء</button>
+                <button class="tab-btn" data-category="kids" onclick="filterProducts('kids')" lang-key="tab_kids">أطفال</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3 class="feature-title" lang-key="feature1_title">توصيل مجاني</h3>
+                    <p class="feature-desc" lang-key="feature1_desc">للطلبات فوق 500 ريال</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-gem"></i></div>
+                    <h3 class="feature-title" lang-key="feature2_title">جودة فاخرة</h3>
+                    <p class="feature-desc" lang-key="feature2_desc">أفضل الخامات</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-undo"></i></div>
+                    <h3 class="feature-title" lang-key="feature3_title">إرجاع سهل</h3>
+                    <p class="feature-desc" lang-key="feature3_desc">خلال 14 يوم</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3 class="feature-title" lang-key="feature4_title">دعم 24/7</h3>
+                    <p class="feature-desc" lang-key="feature4_desc">فريق متخصص</p>
+                </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 lang-key="contact_title">تواصل معنا</h3>
+                    <p lang-key="contact_desc">نحن هنا لمساعدتك! تواصل معنا لأي استفسار.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-text">
+                            <h4 lang-key="phone">الهاتف</h4>
+                            <p>01018626468</p>
+                        </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-text">
+                            <h4 lang-key="email">البريد الإلكتروني</h4>
+                            <p>info@elitefashion.com</p>
+                        </div>
+                    
+                    <div class="whatsapp-box">
+                        <h4><i class="fab fa-whatsapp"></i> <span lang-key="whatsapp">واتساب</span></h4>
+                        <p lang-key="whatsapp_desc">تواصل معنا فوراً</p>
+                        <a href="https://wa.me/201018626468" target="_blank">
+                            <i class="fab fa-whatsapp"></i> <span lang-key="send_msg">إرسال رسالة</span>
+                        </a>
+                    </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <h3 lang-key="form_title">أرسل لنا رسالة</h3>
+                    <div class="form-group">
+                        <label class="form-label" lang-key="name_label">الاسم</label>
+                        <input type="text" id="name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" lang-key="email_label">البريد الإلكتروني</label>
+                        <input type="email" id="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" lang-key="phone_label">رقم الهاتف</label>
+                        <input type="tel" id="phone" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" lang-key="message_label">الرسالة</label>
+                        <textarea id="message" class="form-textarea" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> <span lang-key="submit_btn">إرسال الرسالة</span>
+                    </button>
+                </form>
+            </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon"><i class="fas fa-gem"></i></div>
+                        Elite <span>Fashion</span>
+                    </a>
+                    <p lang-key="footer_desc">متجرك الأول للأزياء العصرية.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title" lang-key="quick_links">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" lang-key="home">الرئيسية</a></li>
+                        <li><a href="#products" lang-key="products">المنتجات</a></li>
+                        <li><a href="#categories" lang-key="categories">الأقسام</a></li>
+                        <li><a href="contact.html" lang-key="contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title" lang-key="account">الحساب</h4>
+                    <ul class="footer-links">
+                        <li><a href="login.html" lang-key="login">تسجيل الدخول</a></li>
+                        <li><a href="cart.html" lang-key="cart">السلة</a></li>
+                        <li><a href="settings.html" lang-key="settings">الإعدادات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title" lang-key="contact_us">تواصل معنا</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> 01018626468</li>
+                        <li><i class="fab fa-whatsapp"></i> 01018626468</li>
+                    </ul>
+                </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Elite Fashion. <span lang-key="rights">جميع الحقوق محفوظة</span>.</p>
+            </div>
+    </footer>
+
+    <a href="https://wa.me/201018626468" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chatToggle"><i class="fas fa-robot"></i></button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="chat-title">
+                        <h4>مساعد إيليت الذكي</h4>
+                        <span>متصل الآن</span>
+                    </div>
+                <button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="اكتب رسالتك...">
+                <button class="chat-send" id="chatSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+    </div>
+
+    <script src="data/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+    
+    <script>
+    // translations
+    var translations = {
+        ar: {
+            hero_badge: "التشكيلة الجديدة 2024",
+            hero_title_1: "أناقتك تبدأ من",
+            hero_title_2: "هنا",
+            hero_desc: "اكتشف أحدث تشكيلات الملابس الرجالية والنسائية والأطفال. تصاميم حصرية وجودة لا مثيل لها.",
+            shop_now: "تسوق الآن",
+            browse: "تصفح الأقسام",
+            cat_subtitle: "تسوق حسب القسم",
+            cat_title: "أقسام متجرنا",
+            cat_desc: "اختر القسم الذي يناسبك واستمتع بأفضل التشكيلات",
+            men: "الرجال",
+            women: "النساء",
+            kids: "الأطفال",
+            latest: "أحدث التشكيلات",
+            shop_now_2: "تسوق الآن",
+            shop_now_3: "تسوق الآن",
+            shop_now_4: "تسوق الآن",
+            prod_subtitle: "منتجات مميزة",
+            prod_title: "أحدث التشكيلات",
+            prod_desc: "شاهد أحدث مجموعة من المنتجات الحصرية",
+            tab_all: "الكل",
+            tab_men: "رجال",
+            tab_women: "نساء",
+            tab_kids: "أطفال",
+            feature1_title: "توصيل مجاني",
+            feature1_desc: "للطلبات فوق 500 ريال",
+            feature2_title: "جودة فاخرة",
+            feature2_desc: "أفضل الخامات",
+            feature3_title: "إرجاع سهل",
+            feature3_desc: "خلال 14 يوم",
+            feature4_title: "دعم 24/7",
+            feature4_desc: "فريق متخصص",
+            contact_title: "تواصل معنا",
+            contact_desc: "نحن هنا لمساعدتك! تواصل معنا لأي استفسار.",
+            phone: "الهاتف",
+            email: "البريد الإلكتروني",
+            whatsapp: "واتساب",
+            whatsapp_desc: "تواصل معنا فوراً",
+            send_msg: "إرسال رسالة",
+            form_title: "أرسل لنا رسالة",
+            name_label: "الاسم",
+            email_label: "البريد الإلكتروني",
+            phone_label: "رقم الهاتف",
+            message_label: "الرسالة",
+            submit_btn: "إرسال الرسالة",
+            footer_desc: "متجرك الأول للأزياء العصرية.",
+            quick_links: "روابط سريعة",
+            home: "الرئيسية",
+            products: "المنتجات",
+            categories: "الأقسام",
+            contact: "اتصل بنا",
+            account: "الحساب",
+            login: "تسجيل الدخول",
+            cart: "السلة",
+            settings: "الإعدادات",
+            contact_us: "تواصل معنا",
+            rights: "جميع الحقوق محفوظة",
+            size: "المقاس",
+            color: "اللون",
+            add_to_cart: "إضافة للسلة",
+            new: "جديد",
+            currency: "ريال"
+        },
+        en: {
+            hero_badge: "New Collection 2024",
+            hero_title_1: "Your elegance starts from",
+            hero_title_2: "here",
+            hero_desc: "Discover the latest collections of men's, women's and children's clothing. Exclusive designs and unparalleled quality.",
+            shop_now: "Shop Now",
+            browse: "Browse Sections",
+            cat_subtitle: "Shop by Category",
+            cat_title: "Our Sections",
+            cat_desc: "Choose the section that suits you",
+            men: "Men",
+            women: "Women",
+            kids: "Kids",
+            latest: "Latest Collections",
+            shop_now_2: "Shop Now",
+            shop_now_3: "Shop Now",
+            shop_now_4: "Shop Now",
+            prod_subtitle: "Featured Products",
+            prod_title: "Latest Collections",
+            prod_desc: "See the latest collection of exclusive products",
+            tab_all: "All",
+            tab_men: "Men",
+            tab_women: "Women",
+            tab_kids: "Kids",
+            feature1_title: "Free Delivery",
+            feature1_desc: "For orders over 500 SAR",
+            feature2_title: "Luxury Quality",
+            feature2_desc: "Best Materials",
+            feature3_title: "Easy Return",
+            feature3_desc: "Within 14 days",
+            feature4_title: "24/7 Support",
+            feature4_desc: "Specialized Team",
+            contact_title: "Contact Us",
+            contact_desc: "We are here to help! Contact us for any inquiry.",
+            phone: "Phone",
+            email: "Email",
+            whatsapp: "WhatsApp",
+            whatsapp_desc: "Contact us now",
+            send_msg: "Send Message",
+            form_title: "Send Us a Message",
+            name_label: "Name",
+            email_label: "Email",
+            phone_label: "Phone Number",
+            message_label: "Message",
+            submit_btn: "Send Message",
+            footer_desc: "Your first choice for modern fashion.",
+            quick_links: "Quick Links",
+            home: "Home",
+            products: "Products",
+            categories: "Categories",
+            contact: "Contact Us",
+            account: "Account",
+            login: "Login",
+            cart: "Cart",
+            settings: "Settings",
+            contact_us: "Contact Us",
+            rights: "All Rights Reserved",
+            size: "Size",
+            color: "Color",
+            add_to_cart: "Add to Cart",
+            new: "New",
+            currency: "SAR"
+        }
+    };
+    
+    var currentLang = localStorage.getItem('siteLanguage') || 'ar';
+    
+    function toggleLanguage() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        localStorage.setItem('siteLanguage', currentLang);
+        applyLanguage();
+    }
+    
+    function applyLanguage() {
+        document.getElementById('langText').textContent = currentLang === 'ar' ? 'EN' : 'ع';
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = currentLang;
+        document.title = currentLang === 'ar' ? 'Elite Fashion - متجر ملابس عصري' : 'Elite Fashion - Modern Clothing Store';
+        
+        document.querySelectorAll('[lang-key]').forEach(function(el) {
+            var key = el.getAttribute('lang-key');
+            if (translations[currentLang][key]) {
+                el.textContent = translations[currentLang][key];
+            }
+        });
+        
+        // placeholders
+        document.getElementById('name').placeholder = currentLang === 'ar' ? 'أدخل اسمك' : 'Enter your name';
+        document.getElementById('email').placeholder = currentLang === 'ar' ? 'أدخل بريدك الإلكتروني' : 'Enter your email';
+        document.getElementById('phone').placeholder = currentLang === 'ar' ? 'أدخل رقم هاتفك' : 'Enter your phone';
+        document.getElementById('message').placeholder = currentLang === 'ar' ? 'اكتب رسالتك هنا...' : 'Write your message here...';
+        document.getElementById('chatInput').placeholder = currentLang === 'ar' ? 'اكتب رسالتك...' : 'Type your message...';
+        
+        loadProducts('all');
+    }
+    
+    function loadProducts(category) {
+        var productsGrid = document.getElementById('productsGrid');
+        if (!productsGrid) return;
+        
+        var allProducts = [];
+        if (category === 'all') {
+            allProducts = [].concat(products.men, products.women, products.kids);
+        } else if (products[category]) {
+            allProducts = products[category];
+        }
+        
+        var t = translations[currentLang];
+        
+        productsGrid.innerHTML = allProducts.map(function(product) {
+            return '<div class="product-card" data-category="' + product.category + '">' +
+                '<div class="product-image">' +
+                    '<img src="' + product.image + '" alt="' + product.name + '">' +
+                    '<span class="product-badge">' + t.new + '</span>' +
+                    '<div class="product-actions">' +
+                        '<button class="action-btn" onclick="addToWishlist(' + product.id + ')"><i class="fas fa-heart"></i></button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="product-info">' +
+                    '<p class="product-category">' + getCategoryName(product.category) + '</p>' +
+                    '<h3 class="product-name">' + product.name + '</h3>' +
+                    '<p class="product-desc">' + product.description + '</p>' +
+                    '<div class="product-meta">' +
+                        '<span class="product-price">' + product.price.toLocaleString(currentLang === 'ar' ? 'ar-SA' : 'en-US') + ' ' + t.currency + '</span>' +
+                    '</div>' +
+                    '<div class="product-options">' +
+                        '<div style="flex: 1;">' +
+                            '<p class="option-label">' + t.size + '</p>' +
+                            '<select class="option-select" id="size_' + product.id + '">' +
+                                product.sizes.map(function(s) { return '<option value="' + s + '">' + s + '</option>'; }).join('') +
+                            '</select>' +
+                        '</div>' +
+                        '<div style="flex: 1;">' +
+                            '<p class="option-label">' + t.color + '</p>' +
+                            '<select class="option-select" id="color_' + product.id + '">' +
+                                product.colors.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join('') +
+                            '</select>' +
+                        '</div>' +
+                    '</div>' +
+                    '<button class="btn-add-cart" onclick="addToCartFromCard(' + product.id + ')">' +
+                        '<i class="fas fa-shopping-bag"></i> ' + t.add_to_cart +
+                    '</button>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+        
+        initScrollAnimations();
+    }
+    
+    function getCategoryName(category) {
+        var names = { men: currentLang === 'ar' ? 'رجالي' : 'Men', women: currentLang === 'ar' ? 'نسائي' : 'Women', kids: currentLang === 'ar' ? 'أطفال' : 'Kids' };
+        return names[category] || category;
+    }
+    
+    function addToCartFromCard(productId) {
+        var allProducts = [].concat(products.men, products.women, products.kids);
+        var product = allProducts.find(function(p) { return p.id === productId; });
+        
+        if (product) {
+            var size = document.getElementById('size_' + productId).value;
+            var color = document.getElementById('color_' + productId).value;
+            addToCart(product.id, product.name, product.price, product.image, size, color);
+        }
+    }
+    
+    function filterProducts(category) {
+        loadProducts(category);
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        applyLanguage();
+    });
+    </script>
+</body>
+</html>

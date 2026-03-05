@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق - Elite Fashion</title>
+    <meta name="description" content="سلة التسوق - متجر Elite Fashion">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .customer-info {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .customer-info h3 {
+            color: var(--text);
+            margin-bottom: 20px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .customer-info h3 i {
+            color: var(--accent);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .customer-info .form-label {
+            display: block;
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .customer-info .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--light2);
+            border-radius: var(--radius-sm);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--text);
+        }
+        
+        .customer-info .form-input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+        
+        .customer-info select {
+            cursor: pointer;
+        }
+        
+        .order-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-accent);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Cairo', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-accent);
+        }
+        
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-switch:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"><i class="fas fa-gem"></i></div>
+                    Elite <span>Fashion</span>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="index.html#products" class="nav-link">المنتجات</a></li>
+                    <li><a href="index.html#categories" class="nav-link">الأقسام</a></li>
+                    <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="lang-switch" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i>
+                        <span id="langText">EN</span>
+                    </button>
+                    <a href="cart.html" class="nav-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="settings.html" class="nav-icon"><i class="fas fa-cog"></i></a>
+                    <div class="menu-toggle"><span></span><span></span><span></span></div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="cart-page">
+        <div class="cart-container">
+            <h1 class="cart-title">
+                <i class="fas fa-shopping-bag"></i>
+                <span lang-key="cart_title">سلة التسوق</span>
+                <span id="itemCount">0</span>
+            </h1>
+            
+            <div class="cart-empty" id="cartEmpty" style="display: none;">
+                <div class="cart-empty-icon">
+                    <i class="fas fa-shopping-basket"></i>
+                </div>
+                <h3 lang-key="empty_title">السلة فارغة</h3>
+                <p lang-key="empty_desc">لم تقم بإضافة أي منتجات للسلة بعد</p>
+                <a href="index.html#products" class="btn btn-primary">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span lang-key="shop_now">تسوق الآن</span>
+                </a>
+            </div>
+            
+            <div class="cart-grid" id="cartContent">
+                <div class="cart-items" id="cartItems"></div>
+                
+                <div class="cart-summary">
+                    <!-- بيانات العميل -->
+                    <div class="customer-info">
+                        <h3><i class="fas fa-user"></i> <span lang-key="customer_info">بيانات العميل</span></h3>
+                        
+                        <div class="form-row">
+                            <div>
+                                <label class="form-label" lang-key="name_label">الاسم</label>
+                                <input type="text" id="customerName" class="form-input" placeholder="" required>
+                            </div>
+                            <div>
+                                <label class="form-label" lang-key="phone_label">رقم التليفون</label>
+                                <input type="tel" id="customerPhone" class="form-input" placeholder="" required>
+                            </div>
+                        
+                        <div class="form-row full">
+                            <div>
+                                <label class="form-label" lang-key="gov_label">المحافظة</label>
+                                <select id="customerGov" class="form-input">
+                                    <option value="" lang-key="gov_select">اختر المحافظة...</option>
+                                    <option value="القاهرة">القاهرة</option>
+                                    <option value="الجيزة">الجيزة</option>
+                                    <option value="الإسكندرية">الإسكندرية</option>
+                                    <option value="الدقهلية">الدقهلية</option>
+                                    <option value="الشرقية">الشرقية</option>
+                                    <option value="الغربية">الغربية</option>
+                                    <option value="المنوفية">المنوفية</option>
+                                    <option value="كفر الشيخ">كفر الشيخ</option>
+                                    <option value="البحيرة">البحيرة</option>
+                                    <option value="مطروح">مطروح</option>
+                                    <option value="دمياط">دمياط</option>
+                                    <option value="الفيوم">الفيوم</option>
+                                    <option value="بني سويف">بني سويف</option>
+                                    <option value="المنيا">المنيا</option>
+                                    <option value="أسيوط">أسيوط</option>
+                                    <option value="سوهاج">سوهاج</option>
+                                    <option value="قنا">قنا</option>
+                                    <option value="الأقصر">الأقصر</option>
+                                    <option value="أسوان">أسوان</option>
+                                    <option value="الوادي الجديد">الوادي الجديد</option>
+                                    <option value="شمال وجنوب Sinai">شمال وجنوب Sinai</option>
+                                    <option value="البحر الأحمر">البحر الأحمر</option>
+                                </select>
+                            </div>
+                        
+                        <div class="form-row full">
+                            <div>
+                                <label class="form-label" lang-key="address_label">العنوان بالتفصيل</label>
+                                <input type="text" id="customerAddress" class="form-input" placeholder="">
+                            </div>
+                    </div>
+                    
+                    <h3 class="summary-title"><span lang-key="order_summary">ملخص الطلب</span></h3>
+                    
+                    <div class="summary-row">
+                        <span lang-key="subtotal">المجموع الفرعي</span>
+                        <span id="subtotal">0 ريال</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span lang-key="shipping">تكلفة التوصيل</span>
+                        <span id="shipping">0 ريال</span>
+                    </div>
+                    
+                    <div class="summary-row total">
+                        <span lang-key="total">الإجمالي</span>
+                        <span id="total">0 ريال</span>
+                    </div>
+                    
+                    <button class="order-btn" onclick="checkout()">
+                        <i class="fab fa-whatsapp"></i>
+                        <span lang-key="order_btn">اطلب عبر واتساب</span>
+                    </button>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p style="color: var(--text-light); font-size: 14px;">
+                            <i class="fas fa-lock" style="color: var(--accent);"></i>
+                            <span lang-key="payment">دفع آمن عند الاستلام</span>
+                        </p>
+                    </div>
+            </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon"><i class="fas fa-gem"></i></div>
+                        Elite <span>Fashion</span>
+                    </a>
+                    <p lang-key="footer_desc">متجرك الأول للأزياء العصرية.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title" lang-key="quick_links">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" lang-key="home">الرئيسية</a></li>
+                        <li><a href="index.html#products" lang-key="products">المنتجات</a></li>
+                        <li><a href="contact.html" lang-key="contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title" lang-key="account">الحساب</h4>
+                    <ul class="footer-links">
+                        <li><a href="login.html" lang-key="login">تسجيل الدخول</a></li>
+                        <li><a href="cart.html" lang-key="cart">السلة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title" lang-key="contact_us">تواصل معنا</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> 01018626468</li>
+                        <li><i class="fab fa-whatsapp"></i> 01018626468</li>
+                    </ul>
+                </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Elite Fashion. <span lang-key="rights">جميع الحقوق محفوظة</span>.</p>
+            </div>
+    </footer>
+
+    <a href="https://wa.me/201018626468" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/chatbot.js"></script>
+    
+    <script>
+    var translations = {
+        ar: {
+            cart_title: "سلة التسوق",
+            empty_title: "السلة فارغة",
+            empty_desc: "لم تقم بإضافة أي منتجات للسلة بعد",
+            shop_now: "تسوق الآن",
+            customer_info: "بيانات العميل",
+            name_label: "الاسم",
+            phone_label: "رقم التليفون",
+            gov_label: "المحافظة",
+            gov_select: "اختر المحافظة...",
+            address_label: "العنوان بالتفصيل",
+            order_summary: "ملخص الطلب",
+            subtotal: "المجموع الفرعي",
+            shipping: "تكلفة التوصيل",
+            total: "الإجمالي",
+            order_btn: "اطلب عبر واتساب",
+            payment: "دفع آمن عند الاستلام",
+            footer_desc: "متجرك الأول للأزياء العصرية.",
+            quick_links: "روابط سريعة",
+            home: "الرئيسية",
+            products: "المنتجات",
+            contact: "اتصل بنا",
+            account: "الحساب",
+            login: "تسجيل الدخول",
+            cart: "السلة",
+            contact_us: "تواصل معنا",
+            rights: "جميع الحقوق محفوظة",
+            name_placeholder: "أدخل اسمك",
+            phone_placeholder: "أدخل رقم تليفونك",
+            address_placeholder: "أدخل عنوانك بالتفصيل"
+        },
+        en: {
+            cart_title: "Shopping Cart",
+            empty_title: "Cart is Empty",
+            empty_desc: "You haven't added any products to the cart yet",
+            shop_now: "Shop Now",
+            customer_info: "Customer Information",
+            name_label: "Name",
+            phone_label: "Phone Number",
+            gov_label: "Governorate",
+            gov_select: "Select Governorate...",
+            address_label: "Full Address",
+            order_summary: "Order Summary",
+            subtotal: "Subtotal",
+            shipping: "Delivery",
+            total: "Total",
+            order_btn: "Order via WhatsApp",
+            payment: "Secure payment on delivery",
+            footer_desc: "Your first choice for modern fashion.",
+            quick_links: "Quick Links",
+            home: "Home",
+            products: "Products",
+            contact: "Contact",
+            account: "Account",
+            login: "Login",
+            cart: "Cart",
+            contact_us: "Contact Us",
+            rights: "All Rights Reserved",
+            name_placeholder: "Enter your name",
+            phone_placeholder: "Enter your phone",
+            address_placeholder: "Enter your full address"
+        }
+    };
+    
+    var currentLang = localStorage.getItem('siteLanguage') || 'ar';
+    
+    function toggleLanguage() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        localStorage.setItem('siteLanguage', currentLang);
+        applyLanguage();
+    }
+    
+    function applyLanguage() {
+        document.getElementById('langText').textContent = currentLang === 'ar' ? 'EN' : 'ع';
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = currentLang;
+        
+        document.querySelectorAll('[lang-key]').forEach(function(el) {
+            var key = el.getAttribute('lang-key');
+            if (translations[currentLang][key]) {
+                el.textContent = translations[currentLang][key];
+            }
+        });
+        
+        document.getElementById('customerName').placeholder = currentLang === 'ar' ? 'أدخل اسمك' : 'Enter your name';
+        document.getElementById('customerPhone').placeholder = currentLang === 'ar' ? 'أدخل رقم تليفونك' : 'Enter your phone';
+        document.getElementById('customerAddress').placeholder = currentLang === 'ar' ? 'أدخل عنوانك بالتفصيل' : 'Enter your full address';
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        applyLanguage();
+    });
+    </script>
+</body>
+</html>
